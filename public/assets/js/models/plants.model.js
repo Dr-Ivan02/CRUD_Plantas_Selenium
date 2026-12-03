@@ -1,0 +1,103 @@
+import { SessionExpiredError, asResult, requestWithSession } from '../shared/http.js';
+
+// Un riego vacío no se envía para que el servidor aplique su valor por defecto;
+// un texto no numérico se envía tal cual para que el servidor lo rechace con su mensaje
+function toPayload({ name, species, water_every_days: water }) {
+  const raw = water.trim();
+  if (raw === '') return { name, species };
+
+  const parsed = Number(raw);
+  return { name, species, water_every_days: Number.isNaN(parsed) ? raw : parsed };
+}
+
+function matchesSearch(plant, term) {
+  return plant.name.toLowerCase().includes(term) || plant.species.toLowerCase().includes(term);
+}
+
+// El estado guarda ids, no plantas: si una planta desaparece al recargar la lista,
+// deja de estar "en edición" o "por eliminar" sin trabajo extra
+export function createPlantsModel() {
+  const listeners = new Set();
+  const state = { status: 'loading', plants: [], search: '', editingId: null, deletingId: null };
+
+  function getState() {
+    const term = state.search.trim().toLowerCase();
+    const findPlant = (id) => state.plants.find((plant) => plant.id === id) ?? null;
+
+    return {
+      status: state.status,
+      plants: state.plants,
+      visiblePlants: state.plants.filter((plant) => matchesSearch(plant, term)),
+      editing: findPlant(state.editingId),
+      deleting: findPlant(state.deletingId),
+    };
+  }
+
+  function notify() {
+    const snapshot = getState();
+    listeners.forEach((listener) => listener(snapshot));
+  }
+
+  function update(changes) {
+    Object.assign(state, changes);
+    notify();
+  }
+
+  async function fetchPlants() {
+    try {
+      const response = await requestWithSession('/api/plants');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      update({ plants: await response.json(), status: 'ready' });
+    } catch (error) {
+      if (!(error instanceof SessionExpiredError)) update({ status: 'error' });
+    }
+  }
+
+  return {
+    getState,
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+
+    async load() {
+      update({ status: 'loading' });
+      await fetchPlants();
+    },
+
+    setSearch: (search) => update({ search }),
+    startEdit: (id) => update({ editingId: id }),
+    cancelEdit: () => update({ editingId: null }),
+    askDelete: (id) => update({ deletingId: id }),
+    cancelDelete: () => update({ deletingId: null }),
+
+    async save(values) {
+      const { editingId } = state;
+      const isEditing = editingId !== null;
+
+      const result = await asResult(() =>
+        requestWithSession(isEditing ? `/api/plants/${editingId}` : '/api/plants', {
+          method: isEditing ? 'PUT' : 'POST',
+          body: toPayload(values),
+        })
+      );
+
+      if (result.ok) {
+        update({ editingId: null });
+        await fetchPlants();
+      }
+      return result;
+    },
+
+    async confirmDelete() {
+      const id = state.deletingId;
+      // El formulario no debe seguir mostrando una planta que ya no existe
+      update({ deletingId: null, editingId: state.editingId === id ? null : state.editingId });
+
+      const result = await asResult(() => requestWithSession(`/api/plants/${id}`, { method: 'DELETE' }));
+      await fetchPlants();
+      return result;
+    },
+  };
+}
