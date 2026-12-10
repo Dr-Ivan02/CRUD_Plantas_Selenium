@@ -156,6 +156,8 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color
 
 .auth-card .muted { margin: 6px 0 12px; }
 .auth-card .btn { width: 100%; margin-top: 18px; }
+.auth-switch { margin: 16px 0 0; text-align: center; font-size: 0.9rem; color: var(--muted); }
+.auth-switch a { color: var(--green-700); font-weight: 600; }
 
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; }

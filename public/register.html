@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta · LeafLog</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1 class="brand" data-testid="register-title">LeafLog</h1>
+    <p class="muted">Crea tu cuenta para llevar el control de tus plantas.</p>
+
+    <!-- novalidate: las reglas de validación las aplica el servidor y se muestran tal cual -->
+    <form id="register-form" novalidate>
+      <label for="register-email">Correo</label>
+      <input id="register-email" type="text" autocomplete="username" autofocus data-testid="register-email">
+
+      <label for="register-password">Contraseña</label>
+      <input id="register-password" type="password" autocomplete="new-password" aria-describedby="password-hint" data-testid="register-password">
+      <small id="password-hint" class="hint">Mínimo 8 caracteres.</small>
+
+      <label for="register-confirm-password">Confirmar contraseña</label>
+      <input id="register-confirm-password" type="password" autocomplete="new-password" data-testid="register-confirm-password">
+
+      <div class="form-error" data-testid="register-error" role="alert" hidden></div>
+
+      <button type="submit" class="btn btn-primary" data-testid="register-submit">Crear cuenta</button>
+    </form>
+
+    <p class="auth-switch">¿Ya tienes cuenta? <a href="/login" data-testid="go-login-link">Iniciar sesión</a></p>
+  </main>
+
+  <script type="module" src="/assets/js/register.js"></script>
+</body>
+</html>

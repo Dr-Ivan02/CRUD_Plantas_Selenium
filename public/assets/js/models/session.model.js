@@ -5,6 +5,12 @@ export function login(email, password) {
   return asResult(() => request('/api/auth/login', { method: 'POST', body: { email, password } }));
 }
 
+export function register(email, password, confirmPassword) {
+  return asResult(() =>
+    request('/api/auth/register', { method: 'POST', body: { email, password, confirmPassword } })
+  );
+}
+
 export function logout() {
   return request('/api/auth/logout', { method: 'POST' });
 }
