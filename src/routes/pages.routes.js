@@ -16,6 +16,13 @@ router.get('/login', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'login.html'));
 });
 
+router.get('/register', (req, res) => {
+  if (getSession(req)) {
+    return res.redirect('/plantas');
+  }
+  res.sendFile(path.join(PUBLIC_DIR, 'register.html'));
+});
+
 router.get('/plantas', requirePageSession, (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'plantas.html'));
 });

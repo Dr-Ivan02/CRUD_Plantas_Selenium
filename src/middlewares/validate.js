@@ -5,6 +5,9 @@ const {
   checkRequiredText,
   checkWaterDays,
   checkPassword,
+  checkRegisterEmail,
+  checkRegisterPassword,
+  checkConfirmPassword,
 } = require('../validation/rules');
 
 // `fields` permite a la pantalla marcar exactamente qué campo corregir
@@ -56,4 +59,18 @@ function validateLogin(req, res, next) {
   next();
 }
 
-module.exports = { validateId, validatePlant, validateLogin };
+function validateRegister(req, res, next) {
+  const { email, password, confirmPassword } = req.body;
+
+  const rejected = rejectIfInvalid(res, {
+    email: checkRegisterEmail(email),
+    password: checkRegisterPassword(password),
+    confirmPassword: checkConfirmPassword(password, confirmPassword),
+  });
+  if (rejected) return;
+
+  req.body = { email: email.trim().toLowerCase(), password };
+  next();
+}
+
+module.exports = { validateId, validatePlant, validateLogin, validateRegister };
