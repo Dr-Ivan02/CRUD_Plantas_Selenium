@@ -22,4 +22,10 @@ async function submitPlantForm(browser, plant) {
   await browser.click('save-button');
 }
 
-module.exports = { login, fillPlantForm, submitPlantForm };
+async function fillRegisterForm(browser, { email, password, confirmPassword = password }) {
+  await browser.type('register-email', email);
+  await browser.type('register-password', password);
+  await browser.type('register-confirm-password', confirmPassword);
+}
+
+module.exports = { login, fillPlantForm, submitPlantForm, fillRegisterForm };

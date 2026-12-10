@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar sesión · Mis Plantas</title>
+  <title>Iniciar sesión · LeafLog</title>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body class="auth-page">
   <main class="auth-card">
-    <h1 class="brand" data-testid="login-title">Mis Plantas</h1>
-    <p class="muted">Inicia sesión para administrar tu jardín.</p>
+    <h1 class="brand" data-testid="login-title">LeafLog</h1>
+    <p class="muted">Inicia sesión para administrar tus plantas y riegos.</p>
 
     <!-- novalidate: las reglas de validación las aplica el servidor y se muestran tal cual -->
     <form id="login-form" novalidate>
@@ -23,6 +23,8 @@
 
       <button type="submit" class="btn btn-primary" data-testid="login-submit">Entrar</button>
     </form>
+
+    <p class="auth-switch">¿No tienes cuenta? <a href="/register" data-testid="go-register-link">Crear cuenta</a></p>
   </main>
 
   <script type="module" src="/assets/js/login.js"></script>

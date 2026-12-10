@@ -6,6 +6,7 @@ const LIMITS = {
   waterMax: 365,
   emailMax: 100,
   passwordMax: 64,
+  passwordMin: 8,
 };
 
 // El género de "obligatorio/a" cambia según el campo, por eso va junto al nombre
@@ -42,6 +43,25 @@ function checkPassword(value) {
   return null;
 }
 
+// Solo el registro exige formato de correo: el inicio de sesión conserva sus reglas
+function checkRegisterEmail(value) {
+  const required = checkRequiredText(value, FIELDS.email, LIMITS.emailMax);
+  if (required) return required;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? null : 'El correo no tiene un formato válido';
+}
+
+function checkRegisterPassword(value) {
+  const base = checkPassword(value);
+  if (base) return base;
+  return value.length < LIMITS.passwordMin
+    ? `La contraseña debe tener al menos ${LIMITS.passwordMin} caracteres`
+    : null;
+}
+
+function checkConfirmPassword(password, confirmPassword) {
+  return password === confirmPassword ? null : 'Las contraseñas no coinciden';
+}
+
 module.exports = {
   DEFAULT_WATER_EVERY_DAYS,
   LIMITS,
@@ -49,4 +69,7 @@ module.exports = {
   checkRequiredText,
   checkWaterDays,
   checkPassword,
+  checkRegisterEmail,
+  checkRegisterPassword,
+  checkConfirmPassword,
 };
