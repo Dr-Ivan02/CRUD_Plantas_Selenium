@@ -21,8 +21,13 @@ function update(req, res) {
   return plant ? res.json(plant) : sendNotFound(res);
 }
 
+function water(req, res) {
+  const plant = repository.markWatered(Number(req.params.id));
+  return plant ? res.json(plant) : sendNotFound(res);
+}
+
 function remove(req, res) {
   return repository.remove(Number(req.params.id)) ? res.status(204).send() : sendNotFound(res);
 }
 
-module.exports = { list, getById, create, update, remove };
+module.exports = { list, getById, create, update, water, remove };

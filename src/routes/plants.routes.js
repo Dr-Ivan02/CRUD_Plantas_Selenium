@@ -9,6 +9,7 @@ router.get('/', controller.list);
 router.get('/:id', validateId, controller.getById);
 router.post('/', validatePlant, controller.create);
 router.put('/:id', validateId, validatePlant, controller.update);
+router.post('/:id/water', validateId, controller.water);
 router.delete('/:id', validateId, controller.remove);
 
 module.exports = router;
