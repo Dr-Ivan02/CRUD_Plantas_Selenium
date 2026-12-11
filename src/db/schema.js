@@ -7,6 +7,7 @@ const schemaSql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
 // Columnas añadidas después de la primera versión: se agregan si la base ya existía sin ellas
 const ADDED_COLUMNS = [
   ['location', "TEXT NOT NULL DEFAULT 'General'"],
+  ['last_watered_at', 'TEXT DEFAULT NULL'],
 ];
 
 function createSchema() {
