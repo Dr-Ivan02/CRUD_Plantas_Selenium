@@ -10,6 +10,11 @@ const STORY_TITLES = {
   'HU-03': 'Consultar y buscar plantas',
   'HU-04': 'Editar una planta',
   'HU-05': 'Eliminar una planta',
+  'HU-06': 'Registrar una cuenta de usuario',
+  'HU-07': 'Marcar una planta como regada hoy',
+  'HU-08': 'Cerrar sesión',
+  'HU-09': 'Asignar ubicación a una planta',
+  'HU-10': 'Ver plantas que necesitan riego hoy',
 };
 
 const escapeHtml = (value) =>
@@ -52,7 +57,7 @@ function renderHtml(summary, results) {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Reporte de pruebas · Mis Plantas</title>
+<title>Reporte de pruebas · LeafLog</title>
 <style>
   body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f5f8f5; color: #1f2a24; }
   header { background: #2f6b3f; color: #fff; padding: 28px 40px; }
@@ -82,7 +87,7 @@ function renderHtml(summary, results) {
 </head>
 <body>
 <header>
-  <h1>Reporte de pruebas automatizadas · Mis Plantas</h1>
+  <h1>Reporte de pruebas automatizadas · LeafLog</h1>
   <p>Selenium WebDriver (JavaScript) · ${escapeHtml(summary.browser)} · ${escapeHtml(summary.baseUrl)} · ${escapeHtml(summary.date)}</p>
 </header>
 <main>

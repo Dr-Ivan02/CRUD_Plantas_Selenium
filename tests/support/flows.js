@@ -11,10 +11,11 @@ async function login(browser, credentials = config.admin) {
   await browser.waitHidden('loading-state');
 }
 
-async function fillPlantForm(browser, { name, species, water }) {
+async function fillPlantForm(browser, { name, species, water, location }) {
   await browser.type('plant-name', name);
   await browser.type('plant-species', species);
   await browser.type('plant-water', water);
+  if (location !== undefined) await browser.type('plant-location', location);
 }
 
 async function submitPlantForm(browser, plant) {
@@ -22,4 +23,10 @@ async function submitPlantForm(browser, plant) {
   await browser.click('save-button');
 }
 
-module.exports = { login, fillPlantForm, submitPlantForm };
+async function fillRegisterForm(browser, { email, password, confirmPassword = password }) {
+  await browser.type('register-email', email);
+  await browser.type('register-password', password);
+  await browser.type('register-confirm-password', confirmPassword);
+}
+
+module.exports = { login, fillPlantForm, submitPlantForm, fillRegisterForm };

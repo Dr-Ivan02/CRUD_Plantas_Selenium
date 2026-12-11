@@ -7,6 +7,7 @@ export function createPlantFormView({ onSubmit, onCancel }) {
     name: byTestId('plant-name'),
     species: byTestId('plant-species'),
     water_every_days: byTestId('plant-water'),
+    location: byTestId('plant-location'),
   };
   const title = byTestId('form-title');
   const errorBox = byTestId('form-error');
@@ -35,6 +36,7 @@ export function createPlantFormView({ onSubmit, onCancel }) {
     inputs.name.value = plant.name;
     inputs.species.value = plant.species;
     inputs.water_every_days.value = plant.water_every_days;
+    inputs.location.value = plant.location ?? '';
     clearErrors();
     inputs.name.focus();
   }

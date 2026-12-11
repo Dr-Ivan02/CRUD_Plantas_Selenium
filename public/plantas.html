@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis plantas</title>
+  <title>LeafLog · Inventario y riego</title>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <h1 class="brand" data-testid="app-title">Mis Plantas</h1>
+    <h1 class="brand" data-testid="app-title">LeafLog</h1>
     <div class="topbar-user">
       <span data-testid="user-email"></span>
       <button type="button" class="btn btn-ghost" data-testid="logout-button">Cerrar sesión</button>
@@ -30,6 +30,20 @@
         <input id="plant-water" type="text" inputmode="numeric" placeholder="7" aria-describedby="water-hint" data-testid="plant-water">
         <small id="water-hint" class="hint">Entre 1 y 365. Si lo dejas vacío, se usan 7 días.</small>
 
+        <label for="plant-location">Ubicación</label>
+        <input id="plant-location" type="text" list="location-suggestions" placeholder="Ej. Sala, Balcón, Jardín" aria-describedby="location-hint" data-testid="plant-location">
+        <datalist id="location-suggestions">
+          <option value="Sala"></option>
+          <option value="Balcón"></option>
+          <option value="Cocina"></option>
+          <option value="Baño"></option>
+          <option value="Jardín"></option>
+          <option value="Terraza"></option>
+          <option value="Oficina"></option>
+          <option value="General"></option>
+        </datalist>
+        <small id="location-hint" class="hint">Opcional (máx. 40 caracteres). Si lo dejas vacío, se usa General.</small>
+
         <div class="form-error" data-testid="form-error" role="alert" hidden></div>
 
         <div class="actions">
@@ -45,7 +59,13 @@
         <p class="muted">Total registradas: <strong data-testid="plants-count">0</strong></p>
       </div>
 
-      <input type="search" placeholder="Buscar por nombre o especie" aria-label="Buscar plantas" data-testid="search-input">
+      <div class="filters-bar">
+        <input type="search" placeholder="Buscar por nombre o especie" aria-label="Buscar plantas" data-testid="search-input">
+        <select aria-label="Filtrar por ubicación" data-testid="location-filter">
+          <option value="">Todas las ubicaciones</option>
+        </select>
+        <button type="button" class="btn btn-ghost filter-toggle" aria-pressed="false" data-testid="due-today-filter">Necesitan riego hoy (<span data-testid="due-today-count">0</span>)</button>
+      </div>
 
       <table data-testid="plants-table" hidden>
         <thead>
@@ -53,7 +73,9 @@
             <th scope="col">ID</th>
             <th scope="col">Nombre</th>
             <th scope="col">Especie</th>
+            <th scope="col">Ubicación</th>
             <th scope="col">Riego (días)</th>
+            <th scope="col">Próximo riego</th>
             <th scope="col">Acciones</th>
           </tr>
         </thead>
@@ -67,6 +89,7 @@
       </div>
       <p class="empty" data-testid="empty-state" hidden>No hay plantas registradas.</p>
       <p class="empty" data-testid="no-results" hidden>No se encontraron plantas para tu búsqueda.</p>
+      <p class="empty" data-testid="no-due-plants" hidden>Todas tus plantas están al día con el riego.</p>
     </section>
   </main>
 
