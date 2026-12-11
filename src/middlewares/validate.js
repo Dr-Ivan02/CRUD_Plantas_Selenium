@@ -1,10 +1,12 @@
 const {
   DEFAULT_WATER_EVERY_DAYS,
+  DEFAULT_LOCATION,
   LIMITS,
   FIELDS,
   checkRequiredText,
   checkWaterDays,
   checkPassword,
+  checkLocation,
   checkRegisterEmail,
   checkRegisterPassword,
   checkConfirmPassword,
@@ -32,16 +34,27 @@ function validateId(req, res, next) {
 }
 
 function validatePlant(req, res, next) {
-  const { name, species, water_every_days = DEFAULT_WATER_EVERY_DAYS } = req.body;
+  const {
+    name,
+    species,
+    water_every_days = DEFAULT_WATER_EVERY_DAYS,
+    location = DEFAULT_LOCATION,
+  } = req.body;
 
   const rejected = rejectIfInvalid(res, {
     name: checkRequiredText(name, FIELDS.name, LIMITS.textMax),
     species: checkRequiredText(species, FIELDS.species, LIMITS.textMax),
     water_every_days: checkWaterDays(water_every_days),
+    location: checkLocation(location),
   });
   if (rejected) return;
 
-  req.body = { name: name.trim(), species: species.trim(), water_every_days };
+  req.body = {
+    name: name.trim(),
+    species: species.trim(),
+    water_every_days,
+    location: location.trim() === '' ? DEFAULT_LOCATION : location.trim(),
+  };
   next();
 }
 
