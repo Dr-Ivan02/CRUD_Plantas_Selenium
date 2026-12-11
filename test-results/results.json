@@ -1,12 +1,12 @@
 {
   "summary": {
-    "total": 16,
-    "passed": 16,
+    "total": 31,
+    "passed": 31,
     "failed": 0,
-    "durationMs": 92286,
-    "baseUrl": "http://localhost:59532",
-    "browser": "Chrome (visible)",
-    "date": "2/12/2026, 10:23:04 p. m."
+    "durationMs": 25721,
+    "baseUrl": "http://localhost:62297",
+    "browser": "Chrome (headless)",
+    "date": "10/12/2026, 8:49:53 p. m."
   },
   "results": [
     {
@@ -16,7 +16,7 @@
       "title": "Inicia sesión con credenciales válidas",
       "status": "passed",
       "error": null,
-      "durationMs": 4563,
+      "durationMs": 860,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -32,7 +32,7 @@
       "title": "Rechaza una contraseña incorrecta",
       "status": "passed",
       "error": null,
-      "durationMs": 3500,
+      "durationMs": 556,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -48,7 +48,7 @@
       "title": "Redirige al login al entrar a /plantas sin sesión",
       "status": "passed",
       "error": null,
-      "durationMs": 941,
+      "durationMs": 223,
       "steps": [
         "Abrir /plantas"
       ],
@@ -61,7 +61,7 @@
       "title": "Correo de 100 caracteres pasa la validación y de 101 se rechaza",
       "status": "passed",
       "error": null,
-      "durationMs": 5406,
+      "durationMs": 795,
       "steps": [
         "Abrir /login",
         "Escribir \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@plantas.test\" en login-email",
@@ -79,7 +79,7 @@
       "title": "Registra una planta con datos válidos",
       "status": "passed",
       "error": null,
-      "durationMs": 6966,
+      "durationMs": 939,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -99,7 +99,7 @@
       "title": "No registra una planta con el formulario vacío",
       "status": "passed",
       "error": null,
-      "durationMs": 4409,
+      "durationMs": 680,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -116,7 +116,7 @@
       "title": "Acepta 365 días de riego y rechaza 366 y nombres de 51 caracteres",
       "status": "passed",
       "error": null,
-      "durationMs": 15315,
+      "durationMs": 1506,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -144,7 +144,7 @@
       "title": "Lista todas las plantas y filtra por nombre y por especie",
       "status": "passed",
       "error": null,
-      "durationMs": 5424,
+      "durationMs": 779,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -162,7 +162,7 @@
       "title": "Muestra un aviso cuando la búsqueda no encuentra coincidencias",
       "status": "passed",
       "error": null,
-      "durationMs": 4439,
+      "durationMs": 905,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -179,7 +179,7 @@
       "title": "Muestra el estado vacío cuando no hay plantas registradas",
       "status": "passed",
       "error": null,
-      "durationMs": 3540,
+      "durationMs": 642,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -195,7 +195,7 @@
       "title": "Edita el nombre y la frecuencia de riego de una planta",
       "status": "passed",
       "error": null,
-      "durationMs": 7771,
+      "durationMs": 951,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -216,7 +216,7 @@
       "title": "No guarda una edición con 0 días de riego",
       "status": "passed",
       "error": null,
-      "durationMs": 5929,
+      "durationMs": 719,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -235,7 +235,7 @@
       "title": "Acepta 1 día de riego y un nombre de exactamente 50 caracteres",
       "status": "passed",
       "error": null,
-      "durationMs": 8448,
+      "durationMs": 1031,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -257,7 +257,7 @@
       "title": "Elimina una planta después de confirmar",
       "status": "passed",
       "error": null,
-      "durationMs": 5142,
+      "durationMs": 714,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -275,7 +275,7 @@
       "title": "Conserva la planta al cancelar la eliminación",
       "status": "passed",
       "error": null,
-      "durationMs": 5104,
+      "durationMs": 702,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -293,7 +293,7 @@
       "title": "Elimina la última planta y muestra el estado vacío",
       "status": "passed",
       "error": null,
-      "durationMs": 5082,
+      "durationMs": 647,
       "steps": [
         "Abrir /login",
         "Escribir \"admin@plantas.test\" en login-email",
@@ -303,6 +303,292 @@
         "Clic en confirm-delete-button"
       ],
       "screenshot": "screenshots/TC-16.png"
+    },
+    {
+      "id": "TC-17",
+      "story": "HU-06",
+      "type": "feliz",
+      "title": "Registra una cuenta nueva y entra directo al inventario",
+      "status": "passed",
+      "error": null,
+      "durationMs": 633,
+      "steps": [
+        "Abrir /register",
+        "Escribir \"nueva.usuaria@plantas.test\" en register-email",
+        "Escribir \"••••••••\" en register-password",
+        "Escribir \"••••••••\" en register-confirm-password",
+        "Clic en register-submit"
+      ],
+      "screenshot": "screenshots/TC-17.png"
+    },
+    {
+      "id": "TC-18",
+      "story": "HU-06",
+      "type": "negativa",
+      "title": "Rechaza un correo ya registrado y contraseñas que no coinciden",
+      "status": "passed",
+      "error": null,
+      "durationMs": 840,
+      "steps": [
+        "Abrir /register",
+        "Escribir \"admin@plantas.test\" en register-email",
+        "Escribir \"••••••••\" en register-password",
+        "Escribir \"••••••••\" en register-confirm-password",
+        "Clic en register-submit",
+        "Escribir \"nueva.usuaria@plantas.test\" en register-email",
+        "Escribir \"••••••••\" en register-password",
+        "Escribir \"••••••••\" en register-confirm-password",
+        "Clic en register-submit"
+      ],
+      "screenshot": "screenshots/TC-18.png"
+    },
+    {
+      "id": "TC-19",
+      "story": "HU-06",
+      "type": "limites",
+      "title": "Contraseña de 7 caracteres se rechaza y de 8 se acepta",
+      "status": "passed",
+      "error": null,
+      "durationMs": 928,
+      "steps": [
+        "Abrir /register",
+        "Escribir \"nueva.usuaria@plantas.test\" en register-email",
+        "Escribir \"••••••••\" en register-password",
+        "Escribir \"••••••••\" en register-confirm-password",
+        "Clic en register-submit",
+        "Escribir \"nueva.usuaria@plantas.test\" en register-email",
+        "Escribir \"••••••••\" en register-password",
+        "Escribir \"••••••••\" en register-confirm-password",
+        "Clic en register-submit"
+      ],
+      "screenshot": "screenshots/TC-19.png"
+    },
+    {
+      "id": "TC-20",
+      "story": "HU-07",
+      "type": "feliz",
+      "title": "Marca una planta como regada hoy y calcula el próximo riego",
+      "status": "passed",
+      "error": null,
+      "durationMs": 686,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en water-button-1"
+      ],
+      "screenshot": "screenshots/TC-20.png"
+    },
+    {
+      "id": "TC-21",
+      "story": "HU-07",
+      "type": "negativa",
+      "title": "Regar una planta que no existe responde 404 y no altera el inventario",
+      "status": "passed",
+      "error": null,
+      "durationMs": 584,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Llamar POST /api/plants/999/water (HTTP 404)",
+        "Llamar POST /api/plants/0/water (HTTP 400)"
+      ],
+      "screenshot": "screenshots/TC-21.png"
+    },
+    {
+      "id": "TC-22",
+      "story": "HU-07",
+      "type": "limites",
+      "title": "Con riego cada 1 día el próximo riego queda para mañana",
+      "status": "passed",
+      "error": null,
+      "durationMs": 732,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en water-button-1"
+      ],
+      "screenshot": "screenshots/TC-22.png"
+    },
+    {
+      "id": "TC-23",
+      "story": "HU-08",
+      "type": "feliz",
+      "title": "Cierra la sesión y vuelve a la pantalla de inicio de sesión",
+      "status": "passed",
+      "error": null,
+      "durationMs": 641,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en logout-button"
+      ],
+      "screenshot": "screenshots/TC-23.png"
+    },
+    {
+      "id": "TC-24",
+      "story": "HU-08",
+      "type": "negativa",
+      "title": "Después de cerrar sesión no se puede entrar a /plantas",
+      "status": "passed",
+      "error": null,
+      "durationMs": 637,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en logout-button",
+        "Abrir /plantas",
+        "Llamar GET /api/plants (HTTP 401)"
+      ],
+      "screenshot": "screenshots/TC-24.png"
+    },
+    {
+      "id": "TC-25",
+      "story": "HU-08",
+      "type": "limites",
+      "title": "Se puede iniciar sesión de nuevo justo después de cerrarla",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1354,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en logout-button",
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit"
+      ],
+      "screenshot": "screenshots/TC-25.png"
+    },
+    {
+      "id": "TC-26",
+      "story": "HU-09",
+      "type": "feliz",
+      "title": "Registra una planta con ubicación y filtra el inventario por ella",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1378,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Escribir \"Orquídea\" en plant-name",
+        "Escribir \"Phalaenopsis\" en plant-species",
+        "Escribir \"7\" en plant-water",
+        "Escribir \"Terraza\" en plant-location",
+        "Clic en save-button",
+        "Seleccionar \"Sala\" en location-filter",
+        "Seleccionar \"Terraza\" en location-filter",
+        "Seleccionar \"todas\" en location-filter"
+      ],
+      "screenshot": "screenshots/TC-26.png"
+    },
+    {
+      "id": "TC-27",
+      "story": "HU-09",
+      "type": "negativa",
+      "title": "Rechaza una ubicación de 41 caracteres",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1176,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Escribir \"Ficus\" en plant-name",
+        "Escribir \"Ficus lyrata\" en plant-species",
+        "Escribir \"7\" en plant-water",
+        "Escribir \"UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\" en plant-location",
+        "Clic en save-button"
+      ],
+      "screenshot": "screenshots/TC-27.png"
+    },
+    {
+      "id": "TC-28",
+      "story": "HU-09",
+      "type": "limites",
+      "title": "Acepta 40 caracteres y usa General cuando la ubicación queda vacía",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1029,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Escribir \"Ficus\" en plant-name",
+        "Escribir \"Ficus lyrata\" en plant-species",
+        "Escribir \"7\" en plant-water",
+        "Escribir \"UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\" en plant-location",
+        "Clic en save-button"
+      ],
+      "screenshot": "screenshots/TC-28.png"
+    },
+    {
+      "id": "TC-29",
+      "story": "HU-10",
+      "type": "feliz",
+      "title": "Filtra las plantas que necesitan riego hoy y cuenta cuántas son",
+      "status": "passed",
+      "error": null,
+      "durationMs": 702,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en due-today-filter"
+      ],
+      "screenshot": "screenshots/TC-29.png"
+    },
+    {
+      "id": "TC-30",
+      "story": "HU-10",
+      "type": "negativa",
+      "title": "Avisa que todo está al día cuando ninguna planta necesita riego",
+      "status": "passed",
+      "error": null,
+      "durationMs": 836,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en due-today-filter"
+      ],
+      "screenshot": "screenshots/TC-30.png"
+    },
+    {
+      "id": "TC-31",
+      "story": "HU-10",
+      "type": "limites",
+      "title": "Una planta vence justo el día que cumple su frecuencia y sale al regarla",
+      "status": "passed",
+      "error": null,
+      "durationMs": 843,
+      "steps": [
+        "Abrir /login",
+        "Escribir \"admin@plantas.test\" en login-email",
+        "Escribir \"••••••••\" en login-password",
+        "Clic en login-submit",
+        "Clic en due-today-filter",
+        "Clic en water-button-1"
+      ],
+      "screenshot": "screenshots/TC-31.png"
     }
   ]
 }
