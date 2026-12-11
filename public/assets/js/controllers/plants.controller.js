@@ -10,6 +10,7 @@ export function createPlantsController({ model, session }) {
   const table = createPlantTableView({
     onSearch: model.setSearch,
     onLocationChange: model.setLocationFilter,
+    onToggleDueOnly: model.toggleDueOnly,
     onWater: handleWater,
     onEdit: model.startEdit,
     onDelete: model.askDelete,

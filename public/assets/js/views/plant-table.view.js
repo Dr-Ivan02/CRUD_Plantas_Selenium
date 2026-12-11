@@ -37,6 +37,7 @@ function createNextWaterBadge(plant) {
 export function createPlantTableView({
   onSearch,
   onLocationChange,
+  onToggleDueOnly,
   onWater,
   onEdit,
   onDelete,
@@ -44,12 +45,14 @@ export function createPlantTableView({
 }) {
   const searchInput = byTestId('search-input');
   const locationSelect = byTestId('location-filter');
+  const dueButton = byTestId('due-today-filter');
   const table = byTestId('plants-table');
   const elements = {
     loading: byTestId('loading-state'),
     loadError: byTestId('load-error'),
     empty: byTestId('empty-state'),
     noResults: byTestId('no-results'),
+    noDue: byTestId('no-due-plants'),
   };
 
   // Las filas solo se dibujan de nuevo si cambian sus datos: así abrir o cerrar un diálogo
@@ -59,6 +62,7 @@ export function createPlantTableView({
 
   searchInput.addEventListener('input', () => onSearch(searchInput.value));
   locationSelect.addEventListener('change', () => onLocationChange(locationSelect.value));
+  dueButton.addEventListener('click', onToggleDueOnly);
   byTestId('retry-button').addEventListener('click', onRetry);
 
   function buildRow(plant, isEditing) {
@@ -118,10 +122,23 @@ export function createPlantTableView({
   }
 
   return {
-    render({ status, plants, visiblePlants, editing, locations, locationFilter }) {
+    render({
+      status,
+      plants,
+      visiblePlants,
+      editing,
+      search,
+      locations,
+      locationFilter,
+      dueOnly,
+      dueTodayCount,
+    }) {
       const isReady = status === 'ready';
 
       byTestId('plants-count').textContent = isReady ? plants.length : '–';
+      byTestId('due-today-count').textContent = isReady ? dueTodayCount : '0';
+      dueButton.setAttribute('aria-pressed', String(dueOnly));
+      dueButton.classList.toggle('is-active', dueOnly);
       renderLocationOptions(locations, locationFilter);
 
       const rowsSignature = JSON.stringify([visiblePlants, editing?.id]);
@@ -132,11 +149,17 @@ export function createPlantTableView({
         );
       }
 
+      // Si lo único activo es el filtro de riego, se avisa que todo está al día;
+      // con búsqueda o ubicación el aviso correcto es "sin coincidencias"
+      const noMatches = isReady && plants.length > 0 && visiblePlants.length === 0;
+      const onlyDueFilter = dueOnly && search.trim() === '' && locationFilter === '';
+
       elements.loading.hidden = status !== 'loading';
       elements.loadError.hidden = status !== 'error';
       table.hidden = !isReady || visiblePlants.length === 0;
       elements.empty.hidden = !isReady || plants.length > 0;
-      elements.noResults.hidden = !isReady || plants.length === 0 || visiblePlants.length > 0;
+      elements.noDue.hidden = !(noMatches && onlyDueFilter);
+      elements.noResults.hidden = !(noMatches && !onlyDueFilter);
     },
   };
 }

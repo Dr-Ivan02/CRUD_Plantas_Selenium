@@ -3,7 +3,7 @@ const repository = require('../repositories/plants.repository');
 const sendNotFound = (res) => res.status(404).json({ error: 'Planta no encontrada' });
 
 function list(req, res) {
-  res.json(repository.findAll());
+  res.json(repository.findAll({ dueOnly: req.query.due === 'today' }));
 }
 
 function getById(req, res) {
