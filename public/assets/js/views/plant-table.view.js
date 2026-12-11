@@ -6,6 +6,7 @@ const CELL_TEST_IDS = [
   'plant-species-cell',
   'plant-location-cell',
   'plant-water-cell',
+  'plant-next-water-cell',
 ];
 
 function createButton({ label, ariaLabel, className, testId, onClick }) {
@@ -19,7 +20,28 @@ function createButton({ label, ariaLabel, className, testId, onClick }) {
   return button;
 }
 
-export function createPlantTableView({ onSearch, onLocationChange, onEdit, onDelete, onRetry }) {
+// Resume cuándo toca regar: pendiente hoy o fecha futura con los días que faltan
+function createNextWaterBadge(plant) {
+  const badge = document.createElement('span');
+  const isDue = plant.needs_water_today;
+  badge.className = `badge ${isDue ? 'badge-warn' : 'badge-ok'}`;
+
+  if (isDue) {
+    badge.textContent = plant.last_watered_at ? 'Hoy · pendiente' : 'Sin riego · hoy';
+  } else {
+    badge.textContent = `${plant.next_water_date} (en ${plant.days_until_water} d)`;
+  }
+  return badge;
+}
+
+export function createPlantTableView({
+  onSearch,
+  onLocationChange,
+  onWater,
+  onEdit,
+  onDelete,
+  onRetry,
+}) {
   const searchInput = byTestId('search-input');
   const locationSelect = byTestId('location-filter');
   const table = byTestId('plants-table');
@@ -51,9 +73,21 @@ export function createPlantTableView({ onSearch, onLocationChange, onEdit, onDel
       row.append(cell);
     });
 
+    const nextWaterCell = document.createElement('td');
+    nextWaterCell.dataset.testid = CELL_TEST_IDS[5];
+    nextWaterCell.append(createNextWaterBadge(plant));
+    row.append(nextWaterCell);
+
     const actions = document.createElement('td');
     actions.className = 'actions';
     actions.append(
+      createButton({
+        label: 'Regar hoy',
+        ariaLabel: `Marcar ${plant.name} como regada hoy`,
+        className: 'btn btn-primary btn-sm',
+        testId: `water-button-${plant.id}`,
+        onClick: () => onWater(plant.id),
+      }),
       createButton({
         label: 'Editar',
         ariaLabel: `Editar ${plant.name}`,

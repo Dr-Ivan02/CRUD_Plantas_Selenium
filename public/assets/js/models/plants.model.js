@@ -117,6 +117,12 @@ export function createPlantsModel() {
       return result;
     },
 
+    async waterPlant(id) {
+      const result = await asResult(() => requestWithSession(`/api/plants/${id}/water`, { method: 'POST' }));
+      await fetchPlants();
+      return result;
+    },
+
     async confirmDelete() {
       const id = state.deletingId;
       // El formulario no debe seguir mostrando una planta que ya no existe
