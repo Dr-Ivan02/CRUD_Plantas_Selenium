@@ -11,10 +11,11 @@ async function login(browser, credentials = config.admin) {
   await browser.waitHidden('loading-state');
 }
 
-async function fillPlantForm(browser, { name, species, water }) {
+async function fillPlantForm(browser, { name, species, water, location }) {
   await browser.type('plant-name', name);
   await browser.type('plant-species', species);
   await browser.type('plant-water', water);
+  if (location !== undefined) await browser.type('plant-location', location);
 }
 
 async function submitPlantForm(browser, plant) {
