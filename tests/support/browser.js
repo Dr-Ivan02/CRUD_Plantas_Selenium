@@ -86,6 +86,16 @@ class Browser {
     await this.record(`Clic en ${testId}`);
   }
 
+  async select(testId, value) {
+    const element = await this.waitVisible(testId);
+    await ignoreStale(async () => {
+      const option = await element.findElement(By.css(`option[value="${value}"]`));
+      await option.click();
+      return true;
+    });
+    await this.record(`Seleccionar "${value || 'todas'}" en ${testId}`);
+  }
+
   // Llama a la API desde la propia página para reutilizar la sesión abierta; devuelve el código HTTP
   async apiStatus(method, apiPath) {
     const status = await this.driver.executeAsyncScript(
