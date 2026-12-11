@@ -9,6 +9,9 @@ export function createPlantsController({ model, session }) {
   const form = createPlantFormView({ onSubmit: handleSubmit, onCancel: model.cancelEdit });
   const table = createPlantTableView({
     onSearch: model.setSearch,
+    onLocationChange: model.setLocationFilter,
+    onToggleDueOnly: model.toggleDueOnly,
+    onWater: handleWater,
     onEdit: model.startEdit,
     onDelete: model.askDelete,
     onRetry: model.load,
@@ -35,6 +38,12 @@ export function createPlantsController({ model, session }) {
   async function handleDelete() {
     const result = await model.confirmDelete();
     if (result.ok) toast.show('Planta eliminada correctamente');
+    else toast.show(result.errors[0], { isError: true });
+  }
+
+  async function handleWater(id) {
+    const result = await model.waterPlant(id);
+    if (result.ok) toast.show('Riego registrado para hoy');
     else toast.show(result.errors[0], { isError: true });
   }
 

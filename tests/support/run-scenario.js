@@ -9,7 +9,9 @@ async function runScenario(scenario, driver, baseUrl) {
   let error = null;
 
   try {
-    await resetData(baseUrl, scenario.seed);
+    // Un seed en forma de función se evalúa al ejecutar: así las fechas relativas a "hoy" no caducan
+    const seed = typeof scenario.seed === 'function' ? scenario.seed() : scenario.seed;
+    await resetData(baseUrl, seed);
     await browser.clearSession();
     await scenario.run({ browser });
   } catch (caught) {
