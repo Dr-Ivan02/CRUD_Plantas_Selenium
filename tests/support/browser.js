@@ -86,6 +86,21 @@ class Browser {
     await this.record(`Clic en ${testId}`);
   }
 
+  // Llama a la API desde la propia página para reutilizar la sesión abierta; devuelve el código HTTP
+  async apiStatus(method, apiPath) {
+    const status = await this.driver.executeAsyncScript(
+      (verb, target, done) => {
+        fetch(target, { method: verb })
+          .then((response) => done(response.status))
+          .catch(() => done(0));
+      },
+      method,
+      apiPath
+    );
+    await this.record(`Llamar ${method} ${apiPath} (HTTP ${status})`);
+    return status;
+  }
+
   async text(testId) {
     return this.driver.wait(
       () => ignoreStale(async () => (await (await this.waitVisible(testId)).getText()) ?? false),
