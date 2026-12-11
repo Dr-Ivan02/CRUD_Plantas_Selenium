@@ -41,7 +41,7 @@ h1, h2, h3 { margin: 0; }
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 24px;
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 28px auto;
   padding: 0 24px;
   align-items: start;
@@ -107,8 +107,8 @@ td.actions { margin-top: 0; }
 
 table { width: 100%; margin-top: 14px; border-collapse: collapse; }
 th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); }
-td:nth-child(2), td:nth-child(3) { overflow-wrap: anywhere; }
-th:nth-child(1), td:nth-child(1), td:nth-child(4), td.actions { white-space: nowrap; }
+td:nth-child(2), td:nth-child(3), td:nth-child(4) { overflow-wrap: anywhere; }
+th:nth-child(1), td:nth-child(1), td:nth-child(5), td.actions { white-space: nowrap; }
 tr.is-editing td { background: var(--green-100); }
 th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 
@@ -158,6 +158,17 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color
 .auth-card .btn { width: 100%; margin-top: 18px; }
 .auth-switch { margin: 16px 0 0; text-align: center; font-size: 0.9rem; color: var(--muted); }
 .auth-switch a { color: var(--green-700); font-weight: 600; }
+
+.filters-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters-bar input[type="search"] { flex: 1 1 200px; width: auto; }
+select {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+select:focus { outline: 2px solid var(--green-600); outline-offset: 1px; }
 
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; }

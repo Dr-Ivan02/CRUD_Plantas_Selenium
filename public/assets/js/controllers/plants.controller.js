@@ -9,6 +9,7 @@ export function createPlantsController({ model, session }) {
   const form = createPlantFormView({ onSubmit: handleSubmit, onCancel: model.cancelEdit });
   const table = createPlantTableView({
     onSearch: model.setSearch,
+    onLocationChange: model.setLocationFilter,
     onEdit: model.startEdit,
     onDelete: model.askDelete,
     onRetry: model.load,

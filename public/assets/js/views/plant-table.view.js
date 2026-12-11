@@ -1,6 +1,12 @@
 import { byTestId } from '../shared/dom.js';
 
-const CELL_TEST_IDS = ['plant-id', 'plant-name-cell', 'plant-species-cell', 'plant-water-cell'];
+const CELL_TEST_IDS = [
+  'plant-id',
+  'plant-name-cell',
+  'plant-species-cell',
+  'plant-location-cell',
+  'plant-water-cell',
+];
 
 function createButton({ label, ariaLabel, className, testId, onClick }) {
   const button = document.createElement('button');
@@ -13,8 +19,9 @@ function createButton({ label, ariaLabel, className, testId, onClick }) {
   return button;
 }
 
-export function createPlantTableView({ onSearch, onEdit, onDelete, onRetry }) {
+export function createPlantTableView({ onSearch, onLocationChange, onEdit, onDelete, onRetry }) {
   const searchInput = byTestId('search-input');
+  const locationSelect = byTestId('location-filter');
   const table = byTestId('plants-table');
   const elements = {
     loading: byTestId('loading-state'),
@@ -26,8 +33,10 @@ export function createPlantTableView({ onSearch, onEdit, onDelete, onRetry }) {
   // Las filas solo se dibujan de nuevo si cambian sus datos: así abrir o cerrar un diálogo
   // no destruye el botón que tiene el foco ni el que debe recuperarlo
   let renderedRows = null;
+  let renderedLocations = null;
 
   searchInput.addEventListener('input', () => onSearch(searchInput.value));
+  locationSelect.addEventListener('change', () => onLocationChange(locationSelect.value));
   byTestId('retry-button').addEventListener('click', onRetry);
 
   function buildRow(plant, isEditing) {
@@ -35,7 +44,7 @@ export function createPlantTableView({ onSearch, onEdit, onDelete, onRetry }) {
     row.dataset.testid = `plant-row-${plant.id}`;
     row.classList.toggle('is-editing', isEditing);
 
-    [plant.id, plant.name, plant.species, plant.water_every_days].forEach((value, index) => {
+    [plant.id, plant.name, plant.species, plant.location, plant.water_every_days].forEach((value, index) => {
       const cell = document.createElement('td');
       cell.textContent = value;
       cell.dataset.testid = CELL_TEST_IDS[index];
@@ -64,11 +73,22 @@ export function createPlantTableView({ onSearch, onEdit, onDelete, onRetry }) {
     return row;
   }
 
+  function renderLocationOptions(locations, selected) {
+    const signature = JSON.stringify(locations);
+    if (signature !== renderedLocations) {
+      renderedLocations = signature;
+      const options = locations.map((location) => new Option(location, location));
+      locationSelect.replaceChildren(new Option('Todas las ubicaciones', ''), ...options);
+    }
+    locationSelect.value = selected;
+  }
+
   return {
-    render({ status, plants, visiblePlants, editing }) {
+    render({ status, plants, visiblePlants, editing, locations, locationFilter }) {
       const isReady = status === 'ready';
 
       byTestId('plants-count').textContent = isReady ? plants.length : '–';
+      renderLocationOptions(locations, locationFilter);
 
       const rowsSignature = JSON.stringify([visiblePlants, editing?.id]);
       if (rowsSignature !== renderedRows) {
