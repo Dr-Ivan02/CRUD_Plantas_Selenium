@@ -10,6 +10,11 @@ const scenarios = [
   ...require('./scenarios/hu03-consultar'),
   ...require('./scenarios/hu04-editar'),
   ...require('./scenarios/hu05-eliminar'),
+  ...require('./scenarios/hu06-registro'),
+  ...require('./scenarios/hu07-regar'),
+  ...require('./scenarios/hu08-logout'),
+  ...require('./scenarios/hu09-ubicacion'),
+  ...require('./scenarios/hu10-riego-hoy'),
 ];
 
 function printResult(result) {
