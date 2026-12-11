@@ -64,6 +64,7 @@
         <select aria-label="Filtrar por ubicación" data-testid="location-filter">
           <option value="">Todas las ubicaciones</option>
         </select>
+        <button type="button" class="btn btn-ghost filter-toggle" aria-pressed="false" data-testid="due-today-filter">Necesitan riego hoy (<span data-testid="due-today-count">0</span>)</button>
       </div>
 
       <table data-testid="plants-table" hidden>
@@ -88,6 +89,7 @@
       </div>
       <p class="empty" data-testid="empty-state" hidden>No hay plantas registradas.</p>
       <p class="empty" data-testid="no-results" hidden>No se encontraron plantas para tu búsqueda.</p>
+      <p class="empty" data-testid="no-due-plants" hidden>Todas tus plantas están al día con el riego.</p>
     </section>
   </main>
 

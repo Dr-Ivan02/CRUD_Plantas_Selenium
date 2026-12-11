@@ -29,6 +29,7 @@ export function createPlantsModel() {
     plants: [],
     search: '',
     locationFilter: '',
+    dueOnly: false,
     editingId: null,
     deletingId: null,
   };
@@ -45,11 +46,14 @@ export function createPlantsModel() {
       plants: state.plants,
       search: state.search,
       locationFilter: state.locationFilter,
+      dueOnly: state.dueOnly,
       locations,
+      dueTodayCount: state.plants.filter((plant) => plant.needs_water_today).length,
       visiblePlants: state.plants.filter(
         (plant) =>
           matchesSearch(plant, term) &&
-          (state.locationFilter === '' || plant.location === state.locationFilter)
+          (state.locationFilter === '' || plant.location === state.locationFilter) &&
+          (!state.dueOnly || plant.needs_water_today)
       ),
       editing: findPlant(state.editingId),
       deleting: findPlant(state.deletingId),
@@ -94,6 +98,7 @@ export function createPlantsModel() {
 
     setSearch: (search) => update({ search }),
     setLocationFilter: (locationFilter) => update({ locationFilter }),
+    toggleDueOnly: () => update({ dueOnly: !state.dueOnly }),
     startEdit: (id) => update({ editingId: id }),
     cancelEdit: () => update({ editingId: null }),
     askDelete: (id) => update({ deletingId: id }),

@@ -1,8 +1,9 @@
 const db = require('../db/database');
 const { todayIsoDate, withWateringInfo } = require('../services/watering');
 
-function findAll() {
-  return db.prepare('SELECT * FROM plants ORDER BY id').all().map((row) => withWateringInfo(row));
+function findAll({ dueOnly = false } = {}) {
+  const plants = db.prepare('SELECT * FROM plants ORDER BY id').all().map((row) => withWateringInfo(row));
+  return dueOnly ? plants.filter((plant) => plant.needs_water_today) : plants;
 }
 
 function findById(id) {
